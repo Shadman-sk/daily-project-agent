@@ -1,0 +1,33 @@
+# Daily Project Agent
+
+A zero-cost agent that writes one small, self-contained AI/Python mini-project every day and commits it to this repo.
+
+## How it works
+
+1. A GitHub Actions cron job (`0 6 * * *`, 06:00 UTC) runs `agent.py`. You can also trigger it manually from the **Actions** tab (`workflow_dispatch`).
+2. `agent.py` lists existing folders in `projects/` and sends them to the Gemini API so ideas are never repeated.
+3. Gemini returns a JSON object (`folder_name`, `title`, `description`, `files`).
+4. Every generated `.py` file is checked with `python -m py_compile`. On errors, the traceback is sent back to Gemini to fix (max 3 attempts). If all attempts fail, the run exits non-zero and nothing is committed.
+5. API 429/5xx responses are retried with exponential backoff.
+6. The project is saved to `projects/YYYY-MM-DD-<name>/`, a row is added below, and the workflow commits as `github-actions[bot]` only if files changed.
+
+## Setup
+
+1. Get a free API key at [Google AI Studio](https://aistudio.google.com/apikey).
+2. In your repo: **Settings → Secrets and variables → Actions → New repository secret**. Name: `GEMINI_API_KEY`, value: your key.
+3. **Settings → Actions → General → Workflow permissions** → select **Read and write permissions** → Save.
+4. (Optional) To change the model, add a repository **variable** (Settings → Secrets and variables → Actions → Variables) named `GEMINI_MODEL`. Default: `gemini-3.8-flash`.
+5. Run it once from **Actions → Daily Project → Run workflow**.
+
+## Local run
+
+```bash
+pip install -r requirements.txt
+export GEMINI_API_KEY=your-key   # PowerShell: $env:GEMINI_API_KEY="your-key"
+python agent.py
+```
+
+## Generated Projects
+
+| Date | Project | Description |
+| --- | --- | --- |
