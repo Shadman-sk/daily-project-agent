@@ -31,3 +31,4 @@ python agent.py
 
 | Date | Project | Description |
 | --- | --- | --- |
+| 2026-12-17 | [JSON Schema & Data Profiler](projects/2026-12-17-json-schema-profiler/) | Infer typed schema contracts, nullability rates, value boundaries, and low-cardinality enums from heterogeneous JSON streams using only Python's standard library. |
