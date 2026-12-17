@@ -42,3 +42,4 @@ python agent.py
 | 2026-12-17 | [Apriori Association Rule Miner](projects/2026-12-17-apriori-rule-miner/) | A pure Python implementation of the Apriori algorithm for frequent itemset mining and association rule discovery with support, confidence, and lift metrics. |
 | 2026-12-17 | [Isolation Forest Anomaly Detector](projects/2026-12-17-isolation-forest-detector/) | A pure Python implementation of the Isolation Forest algorithm for unsupervised anomaly detection without external dependencies. |
 | 2026-12-17 | [Explainable Naive Bayes Text Classifier](projects/2026-12-17-naive-bayes-explainer/) | A lightweight text classifier with Laplace smoothing that provides token-level log-odds attributions explaining why each prediction was made. |
+| 2026-12-17 | [Viterbi HMM Sequence Tagger](projects/2026-12-17-viterbi-sequence-tagger/) | A self-contained Hidden Markov Model sequence tagger using the Viterbi decoding algorithm and log-space Laplace smoothing. |
