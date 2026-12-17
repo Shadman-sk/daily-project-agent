@@ -15,7 +15,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
 
@@ -27,20 +27,30 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Generate project
+      - name: Generate projects and commit each one
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-        run: python agent.py
-
-      - name: Commit and push
+          MIN_PROJECTS: ${{ vars.MIN_PROJECTS || '5' }}
+          MAX_PROJECTS: ${{ vars.MAX_PROJECTS || '20' }}
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "No changes to commit."
-            exit 0
+          git config user.name "Shadman-sk"
+          git config user.email "301869649+Shadman-sk@users.noreply.github.com"
+          N=$(shuf -i "${MIN_PROJECTS}-${MAX_PROJECTS}" -n 1)
+          echo "Generating up to $N projects today"
+          DONE=0
+          for i in $(seq 1 "$N"); do
+            if ! python agent.py; then
+              echo "Generation $i failed; stopping early."
+              break
+            fi
+            git add -A
+            git commit -m "feat: add daily project $(date -u +%Y-%m-%d) (#$i)"
+            DONE=$((DONE + 1))
+          done
+          echo "Committed $DONE project(s)"
+          if [ "$DONE" -eq 0 ]; then
+            echo "No projects generated." >&2
+            exit 1
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "feat: add daily project $(date -u +%Y-%m-%d)"
           git push

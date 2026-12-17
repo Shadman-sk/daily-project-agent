@@ -9,7 +9,7 @@ A zero-cost agent that writes one small, self-contained AI/Python mini-project e
 3. Gemini returns a JSON object (`folder_name`, `title`, `description`, `files`).
 4. Every generated `.py` file is checked with `python -m py_compile`. On errors, the traceback is sent back to Gemini to fix (max 3 attempts). If all attempts fail, the run exits non-zero and nothing is committed.
 5. API 429/5xx responses are retried with exponential backoff.
-6. The project is saved to `projects/YYYY-MM-DD-<name>/`, a row is added below, and the workflow commits as `github-actions[bot]` only if files changed.
+6. Each day it generates a random 5–20 projects (override with repo variables `MIN_PROJECTS` / `MAX_PROJECTS`), committing each one separately as the repo owner so the commits count toward the contribution graph.
 
 ## Setup
 
