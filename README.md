@@ -71,3 +71,4 @@ python agent.py
 | 2026-12-19 | [Edmonds-Karp Max-Flow and Min-Cut Analyzer](projects/2026-12-19-edmonds-karp-flow-cut/) | Computes maximum network flow and pinpoints critical min-cut bottlenecks using the Edmonds-Karp augmenting path algorithm. |
 | 2026-12-19 | [DPLL Boolean SAT Solver](projects/2026-12-19-dpll-sat-solver/) | A lightweight Davis-Putnam-Logemann-Loveland (DPLL) Boolean satisfiability solver with unit propagation and backtracking search. |
 | 2026-12-19 | [Monte Carlo Localization (Particle Filter) Tracker](projects/2026-12-19-particle-filter-tracker/) | Estimates 2D robot position from noisy odometry and landmark range measurements using a particle filter with systematic resampling. |
+| 2026-12-19 | [Hungarian Assignment Solver](projects/2026-12-19-hungarian-assignment-solver/) | An optimal bipartite matching and linear sum assignment engine implementing the Hungarian (Kuhn-Munkres) algorithm with dual potentials. |
