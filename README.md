@@ -74,3 +74,4 @@ python agent.py
 | 2026-12-19 | [Hungarian Assignment Solver](projects/2026-12-19-hungarian-assignment-solver/) | An optimal bipartite matching and linear sum assignment engine implementing the Hungarian (Kuhn-Munkres) algorithm with dual potentials. |
 | 2026-12-19 | [Skip List Ordered Indexer](projects/2026-12-19-skip-list-indexer/) | An in-memory probabilistic skip list indexer providing O(log n) point lookups, dynamic updates, range scans, and structural ASCII visualization. |
 | 2026-12-20 | [T-Digest Streaming Quantile Estimator](projects/2026-12-20-tdigest-streaming-quantiles/) | An accurate, bounded-memory streaming quantile estimator that clusters data into adaptive centroids with extreme tail-accuracy for p99 and p99.9 metrics. |
+| 2026-12-20 | [DBSCAN Density-Based Spatial Clusterer](projects/2026-12-20-dbscan-density-clusterer/) | A zero-dependency implementation of DBSCAN for discovering non-linear clusters and isolating noise in spatial data. |
