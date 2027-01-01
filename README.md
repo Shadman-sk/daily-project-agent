@@ -119,3 +119,4 @@ python agent.py
 | 2027-01-01 | [Gale-Shapley Stable Matching Engine](projects/2027-01-01-gale-shapley-matching/) | A many-to-one deferred acceptance matching engine with quotas and stability verification for two-sided market allocation. |
 | 2027-01-01 | [Support Vector Machine with Simplified SMO Optimizer](projects/2027-01-01-smo-svm-classifier/) | Trains a soft-margin Support Vector Machine with linear and RBF kernels using Platt's Simplified Sequential Minimal Optimization algorithm. |
 | 2027-01-01 | [Mean Shift Density Mode Clustering](projects/2027-01-01-mean-shift-clustering/) | A dependency-free Gaussian-kernel mean shift clustering engine with automatic mode discovery, cluster labeling, and silhouette evaluation. |
+| 2027-01-01 | [Barnes-Hut N-Body Gravity Simulator](projects/2027-01-01-barnes-hut-nbody-simulator/) | An O(N log N) hierarchical quadtree simulator for 2D gravitational N-body dynamics with spatial multipole approximation. |
