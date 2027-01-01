@@ -118,3 +118,4 @@ python agent.py
 | 2026-12-29 | [Personalized PageRank & Random Walk with Restart](projects/2026-12-29-personalized-pagerank-ranker/) | Computes topic-sensitive authority and personalized recommendations on directed graphs using Random Walk with Restart. |
 | 2027-01-01 | [Gale-Shapley Stable Matching Engine](projects/2027-01-01-gale-shapley-matching/) | A many-to-one deferred acceptance matching engine with quotas and stability verification for two-sided market allocation. |
 | 2027-01-01 | [Support Vector Machine with Simplified SMO Optimizer](projects/2027-01-01-smo-svm-classifier/) | Trains a soft-margin Support Vector Machine with linear and RBF kernels using Platt's Simplified Sequential Minimal Optimization algorithm. |
+| 2027-01-01 | [Mean Shift Density Mode Clustering](projects/2027-01-01-mean-shift-clustering/) | A dependency-free Gaussian-kernel mean shift clustering engine with automatic mode discovery, cluster labeling, and silhouette evaluation. |
